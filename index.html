@@ -1,502 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anuditya Gautam · Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Portfolio of Anuditya Gautam, a Computer Science Engineering student and frontend developer.">
+<title>Anuditya Gautam | Portfolio</title>
 
-    <!-- Google Fonts: Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- Font Awesome 6 (Free) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-    <!-- AOS (Animate On Scroll) -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'Poppins',sans-serif;background:#0f172a;color:#fff;line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+section{padding:90px 0}
+.section-title{text-align:center;font-size:clamp(2rem,4vw,2.6rem);font-weight:700;margin-bottom:48px}
+.section-title:after{content:"";display:block;width:65px;height:4px;margin:12px auto;background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-radius:10px}
+#scroll-progress{position:fixed;top:0;left:0;width:0;height:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);z-index:2000}
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:17px 0;background:rgba(15,23,42,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);transition:.3s}
+#navbar.scrolled{background:rgba(15,23,42,.97);box-shadow:0 5px 25px #0005}
+.nav-container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.55rem;font-weight:800;background:linear-gradient(135deg,#3b82f6,#a78bfa);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{color:#cbd5e1;font-size:.9rem;transition:.3s}
+.nav-links a:hover{color:#60a5fa}
+.hamburger{display:none;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;filter:blur(110px);opacity:.22;pointer-events:none}
+.hero:before{background:#2563eb;top:-100px;right:-100px}
+.hero:after{background:#7c3aed;bottom:-120px;left:-100px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:60px;position:relative;z-index:1}
+.hero-greeting{font-size:1.2rem;color:#94a3b8}
+.hero-name{font-size:clamp(2.6rem,6vw,4.5rem);line-height:1.2;margin:12px 0;background:linear-gradient(120deg,#fff,#94a3b8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-subtitle{font-size:1.05rem;color:#cbd5e1;margin:18px 0}
+.highlight{color:#60a5fa}
+.hero-description{max-width:600px;color:#94a3b8;margin-bottom:28px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 22px;border-radius:50px;font-size:.9rem;font-weight:600;transition:.3s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;box-shadow:0 5px 20px #2563eb35}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px #2563eb60}
+.btn-outline{border-color:#475569;color:white}
+.btn-outline:hover{border-color:#60a5fa;background:#3b82f620}
+.btn-icon{width:45px;height:45px;padding:0;border-radius:50%;background:#ffffff0d;border-color:#ffffff18;font-size:1.1rem}
+.btn-icon:hover{background:#2563eb}
+.profile-placeholder{width:290px;height:290px;margin:auto;position:relative}
+.profile-avatar{height:100%;width:100%;border-radius:50%;display:grid;place-items:center;font-size:7rem;color:#60a5fa;background:linear-gradient(135deg,#1e293b,#111827);border:3px solid #3b82f655;box-shadow:0 0 70px #2563eb30}
+.profile-ring{position:absolute;inset:-13px;border:3px solid transparent;border-top-color:#3b82f6;border-right-color:#8b5cf6;border-radius:50%;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+.illustration-box{min-height:250px;background:#1e293b;border:1px solid #ffffff12;border-radius:25px;display:grid;grid-template-columns:1fr 1fr;place-items:center;gap:20px;padding:35px}
+.illustration-box i{font-size:3.4rem;color:#60a5fa;transition:.3s}
+.illustration-box i:hover{transform:scale(1.2)}
+.about-text p{color:#cbd5e1;margin-bottom:25px}
+.about-stats{display:flex;gap:35px;flex-wrap:wrap}
+.about-stats div{text-align:center;color:#94a3b8;font-size:.85rem}
+.about-stats strong{display:block;font-size:2rem;color:#60a5fa}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill-card,.project-card,.learning-card,.achievement-card,.contact-card{background:rgba(30,41,59,.75);border:1px solid #ffffff0d;border-radius:20px;transition:.3s}
+.skill-card{padding:28px 18px;text-align:center}
+.skill-card:hover,.project-card:hover,.learning-card:hover,.achievement-card:hover,.contact-card:hover{transform:translateY(-7px);border-color:#3b82f655;box-shadow:0 15px 35px #0003}
+.skill-icon{font-size:2.3rem;color:#60a5fa;margin-bottom:12px}
+.skill-card h3{margin-bottom:14px}
+.skill-tags,.project-tech{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.skill-tags span,.project-tech span{font-size:.72rem;color:#cbd5e1;background:#3b82f61a;border:1px solid #3b82f625;border-radius:30px;padding:5px 10px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project-card{overflow:hidden;display:flex;flex-direction:column}
+.project-img{height:145px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#1e3a8a55,#6d28d955);font-size:3.5rem;color:#60a5fa}
+.project-img-label{position:absolute;right:13px;bottom:10px;font-size:.72rem;background:#020617aa;color:#e2e8f0;padding:4px 12px;border-radius:30px}
+.project-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.project-body h3{font-size:1.1rem;margin-bottom:8px}
+.project-body p{font-size:.86rem;color:#94a3b8;margin-bottom:16px;flex:1}
+.project-tech{justify-content:flex-start;margin-bottom:18px}
+.project-actions{display:flex;gap:10px;margin-top:auto}
+.project-note{font-size:.78rem;color:#94a3b8}
+.timeline{max-width:750px;margin:auto}
+.timeline-item{display:flex;gap:22px}
+.timeline-dot{width:15px;height:15px;flex-shrink:0;border-radius:50%;background:#3b82f6;margin-top:9px;box-shadow:0 0 18px #3b82f6}
+.timeline-content{flex:1;padding:25px;background:#1e293b;border:1px solid #ffffff12;border-radius:16px}
+.timeline-content h3{font-size:1.15rem}
+.timeline-content p{color:#94a3b8;font-size:.9rem}
+.timeline-date{color:#60a5fa!important;margin:5px 0}
+.learning-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.learning-card{text-align:center;padding:25px 12px}
+.learning-card i{display:block;font-size:2rem;color:#60a5fa;margin-bottom:10px}
+.learning-card span{font-size:.85rem}
+.achievements-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.achievement-card{text-align:center;padding:25px 15px}
+.achievement-card i{font-size:2.4rem;color:#a78bfa;margin-bottom:12px}
+.achievement-card h4{font-size:.95rem}
+.achievement-card p{font-size:.78rem;color:#94a3b8;margin-top:5px}
+.resume-container{text-align:center}
+.resume-container p{color:#94a3b8;margin-bottom:20px}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.contact-card{padding:25px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.contact-card i{font-size:2rem;color:#60a5fa;margin-bottom:5px}
+.contact-card span{font-weight:600}
+.contact-card small{font-size:.73rem;color:#94a3b8;overflow-wrap:anywhere}
+footer{padding:28px 0;text-align:center;border-top:1px solid #ffffff10;color:#94a3b8;font-size:.85rem}
+.back-to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:900}
+.back-to-top.visible{opacity:1;pointer-events:auto}
+@media(max-width:950px){.hero-grid{grid-template-columns:1fr;text-align:center;gap:40px}.hero-image{grid-row:1}.hero-description{margin-left:auto;margin-right:auto}.hero-buttons{justify-content:center}.about-grid{grid-template-columns:1fr}.illustration-box{max-width:420px;margin:auto}.skills-grid{grid-template-columns:repeat(2,1fr)}.projects-grid{grid-template-columns:repeat(2,1fr)}.learning-grid{grid-template-columns:repeat(3,1fr)}.achievements-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){section{padding:70px 0}.hamburger{display:block;z-index:1002}.nav-links{position:fixed;top:0;right:-100%;height:100vh;width:min(300px,80%);background:#0f172a;display:flex;flex-direction:column;justify-content:center;gap:28px;border-left:1px solid #ffffff15;transition:right .3s}.nav-links.open{right:0}.hero{padding-top:110px}.profile-placeholder{width:210px;height:210px}.profile-avatar{font-size:5rem}.hero-name{font-size:2.7rem}.projects-grid{grid-template-columns:1fr}.learning-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.container{width:92%}.skills-grid,.achievements-grid,.contact-grid{grid-template-columns:1fr}.about-stats{justify-content:center;gap:20px}.hero-name{font-size:2.25rem}.btn{padding:10px 16px;font-size:.82rem}}
+</style>
 </head>
+
 <body>
+<div id="scroll-progress"></div>
 
-    <!-- ===== LOADING SCREEN ===== -->
-    <div id="loader">
-        <div class="loader-ring"></div>
-        <p>Loading...</p>
+<header id="navbar">
+    <div class="container nav-container">
+        <a href="#home" class="logo">Anuditya.dev</a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
     </div>
+</header>
 
-    <!-- ===== SCROLL PROGRESS BAR ===== -->
-    <div id="scroll-progress"></div>
-
-    <!-- ===== STICKY NAVBAR ===== -->
-    <header id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">Anuditya.dev</a>
-
-            <nav class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#education">Education</a>
-                <a href="#resume">Resume</a>
-                <a href="#contact">Contact</a>
-            </nav>
-
-            <!-- Mobile hamburger -->
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
+<main>
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name"><span id="typed-name">Anuditya Gautam</span></h1>
+            <p class="hero-subtitle">
+                B.Tech Computer Science Engineering Student (2nd Year)<br>
+                <span class="highlight">Galgotia College of Engineering and Technology</span><br>
+                <span class="highlight">Frontend Developer</span> ·
+                <span class="highlight">Python Programmer</span> ·
+                <span class="highlight">AI Enthusiast</span>
+            </p>
+            <p class="hero-description">
+                I enjoy building modern web applications, AI-powered tools and interactive user experiences.
+                I'm continuously learning new technologies and looking for internship opportunities to apply my skills.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-eye"></i> View Projects</a>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fas fa-download"></i> Download Resume</a>
+                <a href="https://github.com/AnudityaGautam" target="_blank" rel="noopener noreferrer" class="btn btn-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
         </div>
-    </header>
+        <div class="hero-image">
+            <div class="profile-placeholder">
+                <div class="profile-avatar"><i class="fas fa-user-graduate"></i></div>
+                <div class="profile-ring"></div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- ===== HERO SECTION ===== -->
-    <section id="home" class="hero">
-        <!-- Floating blobs -->
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-
-        <div class="container hero-grid">
-            <div class="hero-content" data-aos="fade-up" data-aos-duration="800">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-name">
-                    <span id="typed-name"></span>
-                </h1>
-                <p class="hero-subtitle">
-                    B.Tech Computer Science Engineering Student (2nd Year)<br />
-                    <span class="highlight">Galgotia College of Engineering and Technology</span><br />
-                    <span class="highlight">Frontend Developer</span> ·
-                    <span class="highlight">Python Programmer</span> ·
-                    <span class="highlight">Prompt Engineering Enthusiast</span>
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="illustration-box">
+                <i class="fas fa-code"></i>
+                <i class="fas fa-robot"></i>
+                <i class="fas fa-laptop-code"></i>
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="about-text">
+                <p>
+                    I am a Computer Science Engineering student who enjoys solving real-world problems through
+                    web development and programming. I love creating responsive websites, AI-powered applications
+                    and interactive projects while constantly learning modern technologies.
                 </p>
-                <p class="hero-description">
-                    I enjoy building modern web applications, AI-powered tools, and interactive user experiences.
-                    I'm continuously learning new technologies and looking for internship opportunities to apply my skills.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        <i class="fas fa-eye"></i> View Projects
-                    </a>
-                    <a href="resume.pdf" target="_blank" class="btn btn-outline">
-                        <i class="fas fa-download"></i> Download Resume
-                    </a>
-                    <a href="https://github.com" target="_blank" class="btn btn-icon" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" class="btn btn-icon" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-image" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
-                <div class="profile-placeholder">
-                    <div class="profile-avatar">
-                        <i class="fas fa-user-graduate"></i>
-                    </div>
-                    <div class="profile-ring"></div>
+                <div class="about-stats">
+                    <div><strong>8</strong>Featured Projects</div>
+                    <div><strong>1+</strong>Year Coding</div>
+                    <div><strong>5+</strong>Tech Stacks</div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== ABOUT ME ===== -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">About Me</h2>
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fas fa-terminal skill-icon"></i>
+                <h3>Programming</h3>
+                <div class="skill-tags"><span>C</span><span>C++</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-paint-brush skill-icon"></i>
+                <h3>Frontend</h3>
+                <div class="skill-tags"><span>Next.js</span><span>React (Basic)</span><span>Tailwind CSS</span></div>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-server skill-icon"></i>
+                <h3>Backend</h3>
+                <div class="skill-tags"><span>Supabase</span><span>Firebase (Basic)</span></div>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-tools skill-icon"></i>
+                <h3>Tools</h3>
+                <div class="skill-tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Vercel</span><span>Figma</span></div>
+            </div>
+        </div>
+    </div>
+</section>
 
-            <div class="about-grid">
-                <div class="about-illustration" data-aos="fade-right" data-aos-duration="800">
-                    <div class="illustration-box">
-                        <i class="fas fa-code"></i>
-                        <i class="fas fa-robot"></i>
-                        <i class="fas fa-laptop-code"></i>
-                        <i class="fas fa-database"></i>
-                    </div>
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-music"></i><span class="project-img-label">Musicly</span></div>
+                <div class="project-body">
+                    <h3>Musicly</h3>
+                    <p>Spotify-inspired music streaming website with a modern interface.</p>
+                    <div class="project-tech"><span>React</span><span>Tailwind CSS</span><span>Spotify API</span></div>
+                    <div class="project-actions"><a href="https://musicly-ruby.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a></div>
                 </div>
+            </article>
 
-                <div class="about-text" data-aos="fade-left" data-aos-duration="800">
-                    <p>
-                        I am a passionate Computer Science Engineering student who enjoys solving real-world problems
-                        through web development and programming. I love creating responsive websites, AI-powered applications,
-                        and interactive projects while constantly learning modern technologies.
-                    </p>
-                    <div class="about-stats">
-                        <div><span>7+</span> Projects</div>
-                        <div><span>1+</span> Year Code</div>
-                        <div><span>5+</span> Tech Stacks</div>
-                    </div>
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-utensils"></i><span class="project-img-label">Cafe Menu</span></div>
+                <div class="project-body">
+                    <h3>Cafe Online Menu</h3>
+                    <p>Restaurant ordering platform with QR-based menu browsing, online payment and dine-in support.</p>
+                    <div class="project-tech"><span>React</span><span>Tailwind CSS</span><span>Firebase</span></div>
+                    <div class="project-actions"><a href="https://menu-first-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-brain"></i><span class="project-img-label">AI Notes</span></div>
+                <div class="project-body">
+                    <h3>AI Notes Generator</h3>
+                    <p>AI-powered study tool that generates organized notes with a clean, responsive interface.</p>
+                    <div class="project-tech"><span>Next.js</span><span>AI API</span><span>Tailwind CSS</span></div>
+                    <div class="project-actions"><a href="https://ai-notes-generator-two.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-hotel"></i><span class="project-img-label">StayWise</span></div>
+                <div class="project-body">
+                    <h3>StayWise</h3>
+                    <p>Smart accommodation discovery and booking platform.</p>
+                    <div class="project-tech"><span>Next.js</span><span>Tailwind CSS</span><span>Supabase</span></div>
+                    <div class="project-actions"><a href="https://staywise-sage.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-car-side"></i><span class="project-img-label">RideCompare</span></div>
+                <div class="project-body">
+                    <h3>RideCompare</h3>
+                    <p>Mobile-first ride-hailing comparison app concept to compare Uber, Ola and Rapido fares from one place.</p>
+                    <div class="project-tech"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span></div>
+                    <p class="project-note">Project concept / development</p>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-eye"></i><span class="project-img-label">AI Sleep</span></div>
+                <div class="project-body">
+                    <h3>AI Sleep Detector</h3>
+                    <p>Computer-vision project that monitors eye closure and triggers an audio alert when drowsiness is detected.</p>
+                    <div class="project-tech"><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>Pygame</span></div>
+                    <p class="project-note">Python desktop application</p>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-search-location"></i><span class="project-img-label">CampusFind</span></div>
+                <div class="project-body">
+                    <h3>CampusFind – Smart Lost &amp; Found</h3>
+                    <p>Campus community platform for reporting lost and found belongings, with AI-assisted matching and claim verification.</p>
+                    <div class="project-tech"><span>AI Matching</span><span>Web Application</span><span>Campus Tech</span></div>
+                    <div class="project-actions"><a href="https://smart-campus-found.embarko.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a></div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-img"><i class="fas fa-film"></i><span class="project-img-label">Shorts Studio</span></div>
+                <div class="project-body">
+                    <h3>Viral Shorts Studio</h3>
+                    <p>Video repurposing tool that finds engaging moments in long videos and helps create vertical shorts with subtitles and effects.</p>
+                    <div class="project-tech"><span>Python</span><span>JavaScript</span><span>FFmpeg</span><span>faster-whisper</span><span>yt-dlp</span></div>
+                    <p class="project-note">Python video-processing project</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>B.Tech Computer Science Engineering</h3>
+                    <p class="timeline-date">2025 – Present</p>
+                    <p><strong>Galgotia College of Engineering and Technology</strong> · 2nd Year</p>
+                    <p>Building strong foundations in DSA, Web Development and AI.</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Skills</h2>
-
-            <div class="skills-grid">
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="skill-card-inner">
-                        <i class="fas fa-terminal skill-icon"></i>
-                        <h3>Programming</h3>
-                        <div class="skill-tags">
-                            <span>C</span><span>C++</span><span>Python</span>
-                            <span>JavaScript</span><span>HTML</span><span>CSS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="skill-card-inner">
-                        <i class="fas fa-paint-brush skill-icon"></i>
-                        <h3>Frontend</h3>
-                        <div class="skill-tags">
-                            <span>Next.js</span><span>React <small>(Basic)</small></span>
-                            <span>Tailwind CSS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="skill-card-inner">
-                        <i class="fas fa-server skill-icon"></i>
-                        <h3>Backend</h3>
-                        <div class="skill-tags">
-                            <span>Supabase</span><span>Firebase <small>(Basic)</small></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-card-inner">
-                        <i class="fas fa-tools skill-icon"></i>
-                        <h3>Tools</h3>
-                        <div class="skill-tags">
-                            <span>Git</span><span>GitHub</span>
-                            <span>VS Code</span><span>Vercel</span><span>Figma</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section id="learning">
+    <div class="container">
+        <h2 class="section-title">Currently Learning</h2>
+        <div class="learning-grid">
+            <div class="learning-card"><i class="fas fa-code"></i><span>Data Structures &amp; Algorithms</span></div>
+            <div class="learning-card"><i class="fab fa-react"></i><span>React</span></div>
+            <div class="learning-card"><i class="fab fa-node-js"></i><span>Next.js</span></div>
+            <div class="learning-card"><i class="fas fa-database"></i><span>Backend Development</span></div>
+            <div class="learning-card"><i class="fas fa-robot"></i><span>Artificial Intelligence</span></div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Projects</h2>
-
-            <div class="projects-grid">
-                <!-- 1. Musicly -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="project-img">
-                        <i class="fas fa-music"></i>
-                        <span class="project-img-label">Musicly</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>Musicly</h3>
-                        <p>Spotify-inspired music streaming website.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Tailwind</span><span>Spotify API</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://musicly-ruby.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Weather Forecaster -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-img">
-                        <i class="fas fa-cloud-sun"></i>
-                        <span class="project-img-label">Weather</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>Weather Forecaster</h3>
-                        <p>Real-time weather application using Weather API.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span><span>Weather API</span><span>CSS</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://weather-forecaster-12qt.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Flappy Birds -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-img">
-                        <i class="fas fa-crow"></i>
-                        <span class="project-img-label">Flappy</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>Flappy Birds</h3>
-                        <p>Browser-based Flappy Bird clone.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span><span>Canvas</span><span>HTML/CSS</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://flappybirds-ten.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Calculator -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-img">
-                        <i class="fas fa-calculator"></i>
-                        <span class="project-img-label">Calc</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>Calculator</h3>
-                        <p>Responsive calculator.</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span><span>CSS Grid</span><span>HTML</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://calculator-tau-hazel.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Cafe Online Menu -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="project-img">
-                        <i class="fas fa-utensils"></i>
-                        <span class="project-img-label">Cafe</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>Cafe Online Menu</h3>
-                        <p>Restaurant website supporting QR ordering, online payment and dine-in.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Tailwind</span><span>Firebase</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://menu-first-eight.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. AI Notes Generator -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="500">
-                    <div class="project-img">
-                        <i class="fas fa-brain"></i>
-                        <span class="project-img-label">AI Notes</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>AI Notes Generator</h3>
-                        <p>AI-powered application for generating organized study notes instantly with a clean and responsive interface.</p>
-                        <div class="project-tech">
-                            <span>Next.js</span><span>AI API</span><span>Tailwind</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://ai-notes-generator-two.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 7. StayWise -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="600">
-                    <div class="project-img">
-                        <i class="fas fa-hotel"></i>
-                        <span class="project-img-label">StayWise</span>
-                    </div>
-                    <div class="project-body">
-                        <h3>StayWise</h3>
-                        <p>Smart accommodation booking and discovery platform.</p>
-                        <div class="project-tech">
-                            <span>Next.js</span><span>Tailwind</span><span>Supabase</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://staywise-sage.vercel.app" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-external-link-alt"></i> Live
-                            </a>
-                            <a href="#" target="_blank" class="btn btn-outline btn-sm">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section id="achievements">
+    <div class="container">
+        <h2 class="section-title">Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-card"><i class="fas fa-laptop-code"></i><h4>8 Featured Projects</h4><p>Web apps, AI tools and developer projects</p></div>
+            <div class="achievement-card"><i class="fas fa-rocket"></i><h4>Deployed Web Projects</h4><p>Hosted projects on Vercel and other platforms</p></div>
+            <div class="achievement-card"><i class="fab fa-python"></i><h4>Python Projects</h4><p>Computer vision and automation</p></div>
+            <div class="achievement-card"><i class="fas fa-layer-group"></i><h4>Full Stack Learning</h4><p>Frontend, backend and databases</p></div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== EDUCATION ===== -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Education</h2>
-
-            <div class="timeline" data-aos="fade-up" data-aos-duration="800">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content glass">
-                        <h3>B.Tech Computer Science Engineering</h3>
-                        <p class="timeline-date">2025 – Present</p>
-                        <p><strong>Galgotia College of Engineering and Technology</strong> · 2nd Year</p>
-                        <p>Building strong foundations in DSA, Web Dev & AI.</p>
-                    </div>
-                </div>
-            </div>
+<section id="resume">
+    <div class="container">
+        <h2 class="section-title">My Resume</h2>
+        <div class="resume-container">
+            <p>View or download my latest resume.</p>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fas fa-download"></i> Download Full Resume</a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== CURRENTLY LEARNING ===== -->
-    <section id="learning" class="learning">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Currently Learning</h2>
-
-            <div class="learning-grid">
-                <div class="learning-card" data-aos="flip-up" data-aos-delay="0">
-                    <i class="fas fa-code"></i>
-                    <span>Data Structures &amp; Algorithms</span>
-                </div>
-                <div class="learning-card" data-aos="flip-up" data-aos-delay="100">
-                    <i class="fab fa-react"></i>
-                    <span>React</span>
-                </div>
-                <div class="learning-card" data-aos="flip-up" data-aos-delay="200">
-                    <i class="fab fa-node-js"></i>
-                    <span>Next.js</span>
-                </div>
-                <div class="learning-card" data-aos="flip-up" data-aos-delay="300">
-                    <i class="fas fa-database"></i>
-                    <span>Backend Development</span>
-                </div>
-                <div class="learning-card" data-aos="flip-up" data-aos-delay="400">
-                    <i class="fas fa-robot"></i>
-                    <span>Artificial Intelligence</span>
-                </div>
-            </div>
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-grid">
+            <a href="mailto:anudityagautam6@gmail.com" class="contact-card"><i class="fas fa-envelope"></i><span>Email</span><small>anudityagautam6@gmail.com</small></a>
+            <a href="https://github.com/AnudityaGautam" target="_blank" rel="noopener noreferrer" class="contact-card"><i class="fab fa-github"></i><span>GitHub</span><small>github.com/AnudityaGautam</small></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-card"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span><small>Update with your LinkedIn profile URL</small></a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-card"><i class="fas fa-file-pdf"></i><span>Resume</span><small>View / Download PDF</small></a>
         </div>
-    </section>
+    </div>
+</section>
+</main>
 
-    <!-- ===== ACHIEVEMENTS ===== -->
-    <section id="achievements" class="achievements">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Achievements</h2>
+<footer>
+    <div class="container">
+        <p>© <span id="year"></span> Anuditya Gautam. Built with passion.</p>
+    </div>
+</footer>
 
-            <div class="achievements-grid">
-                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="0">
-                    <i class="fas fa-laptop-code"></i>
-                    <h4>Built 7+ Live Projects</h4>
-                    <p>Deployed and accessible online</p>
-                </div>
-                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="100">
-                    <i class="fas fa-rocket"></i>
-                    <h4>Hosted projects on Vercel</h4>
-                    <p>Fast & reliable deployment</p>
-                </div>
-                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="200">
-                    <i class="fab fa-python"></i>
-                    <h4>Strong Python Fundamentals</h4>
-                    <p>Scripting & automation</p>
-                </div>
-                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="300">
-                    <i class="fas fa-layer-group"></i>
-                    <h4>Learning Full Stack Development</h4>
-                    <p>Frontend → Backend → DB</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-    <!-- ===== RESUME SECTION ===== -->
-    <section id="resume" class="resume">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">My Resume</h2>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+    const progress=document.getElementById("scroll-progress");
+    const navbar=document.getElementById("navbar");
+    const backToTop=document.getElementById("backToTop");
+    const hamburger=document.getElementById("hamburger");
+    const navLinks=document.getElementById("navLinks");
 
-            <div class="resume-container" data-aos="fade-up" data-aos-duration="800" style="text-align: center; margin-top: 20px;">
-                <!-- Embedded PDF Viewer -->
-                <iframe src="resume.pdf" width="100%" height="800px" style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; margin-bottom: 20px; background: #ffffff;"></iframe>
-                
-                <!-- Direct Download Button -->
-                <a href="resume.pdf" target="_blank" class="btn btn-primary">
-                    <i class="fas fa-download"></i> Download Full Resume
-                </a>
-            </div>
-        </div>
-    </section>
+    document.getElementById("year").textContent=new Date().getFullYear();
 
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Get in Touch</h2>
+    function updatePage(){
+        const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+        const percent=maxScroll>0?(window.scrollY/maxScroll)*100:0;
+        progress.style.width=Math.min(percent,100)+"%";
+        navbar.classList.toggle("scrolled",window.scrollY>40);
+        backToTop.classList.toggle("visible",window.scrollY>400);
+    }
 
-            <div class="contact-grid" data-aos="fade-up" data-aos-duration="800">
-                <a href="mailto:anudityagautam6@gmail.com" class="contact-card glass">
-                    <i class="fas fa-envelope"></i>
-                    <span>Email</span>
-                    <small>anudityagautam6@gmail.com</small>
-                </a>
-                <a href="https://github.com" target="_blank" class="contact-card glass">
-                    <i class="fab fa-github"></i>
-                    <span>GitHub</span>
-                    <small>github.com/anuditya</small>
-                </a>
-                <a href="https://linkedin.com" target="_blank" class="contact-card glass">
-                    <i class="fab fa-linkedin-in"></i>
-                    <span>LinkedIn</span>
-                    <small>linkedin.com/in/anuditya</small>
-                </a>
-                <a href="resume.pdf" target="_blank" class="contact-card glass">
-                    <i class="fas fa-file-pdf"></i>
-                    <span>Resume</span>
-                    <small>View / Download PDF</small>
-                </a>
-            </div>
-        </div>
-    </section>
+    window.addEventListener("scroll",updatePage,{passive:true});
+    window.addEventListener("resize",updatePage);
+    updatePage();
 
-    <!-- ===== FOOTER ===== -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Anuditya Gautam</p>
-        </div>
-    </footer>
+    hamburger.addEventListener("click",function(){
+        const open=navLinks.classList.toggle("open");
+        hamburger.setAttribute("aria-expanded",String(open));
+        hamburger.innerHTML=open?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';
+    });
 
-    <!-- ===== BACK TO TOP BUTTON ===== -->
-    <button id="backToTop" class="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    navLinks.querySelectorAll("a").forEach(function(link){
+        link.addEventListener("click",function(){
+            navLinks.classList.remove("open");
+            hamburger.setAttribute("aria-expanded","false");
+            hamburger.innerHTML='<i class="fas fa-bars"></i>';
+        });
+    });
 
-    <!-- ===== SCRIPTS ===== -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="script.js"></script>
+    document.addEventListener("keydown",function(event){
+        if(event.key==="Escape"){
+            navLinks.classList.remove("open");
+            hamburger.setAttribute("aria-expanded","false");
+            hamburger.innerHTML='<i class="fas fa-bars"></i>';
+        }
+    });
+
+    backToTop.addEventListener("click",function(){
+        window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    const name=document.getElementById("typed-name");
+    const fullName="Anuditya Gautam";
+    name.textContent="";
+    let index=0;
+
+    function typeName(){
+        if(index<fullName.length){
+            name.textContent+=fullName.charAt(index);
+            index++;
+            setTimeout(typeName,110);
+        }
+    }
+
+    setTimeout(typeName,350);
+});
+</script>
 </body>
 </html>
